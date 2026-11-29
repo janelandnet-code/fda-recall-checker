@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FDA Recall Checker</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="nav">
+        <h1 class="nav__logo">FDA Recall Checker</h1>
+      </nav>
+    </header>
+
+    <main>
+      <section class="search">
+        <h2>Search drug recalls</h2>
+        <p>Type a drug name (for example: insulin, ibuprofen, metformin)</p>
+        <form class="search__form" onsubmit="searchRecalls(event)">
+          <input
+            type="text"
+            id="search__input"
+            placeholder="Search a drug..."
+            required
+          />
+          <button type="submit">Search</button>
+        </form>
+      </section>
+
+      <section class="results">
+        <div class="results__header">
+          <h3 id="results__title">Results</h3>
+          <select id="sort" onchange="sortRecalls(event)">
+            <option value="" disabled selected>Sort</option>
+            <option value="A_TO_Z">Product, A to Z</option>
+            <option value="Z_TO_A">Product, Z to A</option>
+            <option value="NEWEST">Newest to oldest</option>
+            <option value="OLDEST">Oldest to newest</option>
+          </select>
+        </div>
+        <div class="recalls"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Data from <a href="https://open.fda.gov" target="_blank">openFDA</a>. Do
+        not rely on openFDA to make decisions regarding medical care. For
+        demonstration only.
+      </p>
+    </footer>
+  </body>
+</html>
