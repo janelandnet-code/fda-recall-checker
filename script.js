@@ -16,6 +16,8 @@ async function searchRecalls(event) {
     );
     const data = await response.json();
 
+    document.querySelector("#sort").value = "";
+
     if (!data.results) {
       recalls = [];
       recallsEl.innerHTML = "";
@@ -25,7 +27,6 @@ async function searchRecalls(event) {
 
     recalls = data.results;
     titleEl.innerHTML = `Showing ${recalls.length} recalls for "${searchTerm}"`;
-    document.querySelector("#sort").value = "";
     renderRecalls();
   } catch (error) {
     recallsEl.innerHTML = "";
@@ -40,7 +41,7 @@ function renderRecalls() {
 
 function recallHTML(recall) {
   return `<div class="recall">
-        <p class="recall__class ${recall.classification === "Class I" ? "recall__class--serious" : ""}">${recall.classification}</p>
+    <p class="recall__class ${recall.classification === "Class I" ? "recall__class--serious" : ""}">${recall.classification}</p>
     <h4 class="recall__product">${recall.product_description}</h4>
     <p><b>Company:</b> ${recall.recalling_firm}</p>
     <p><b>Reason:</b> ${recall.reason_for_recall}</p>
@@ -69,5 +70,6 @@ function sortRecalls(event) {
   } else if (sortBy === "OLDEST") {
     recalls.sort((a, b) => a.recall_initiation_date - b.recall_initiation_date);
   }
+
   renderRecalls();
 }
